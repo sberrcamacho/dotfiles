@@ -20,11 +20,15 @@ offset_y = 5
 [appearance.blur]
 enabled = true
 client_requests = true
-# Niri blur: passes 2, offset 3.5, noise 0.02, saturation 1.0.
-# Umbriel radius is an integer; 4 is the nearest value to Niri's 3.5 offset.
-# Keep optimized enabled globally; window and layer rules below request live blur.
+# Optimized blur samples the cached wallpaper; the window and layer rules in
+# cfg/rules.toml request live blur where content shows through.
 optimized = true
+# passes 2 keeps the Iris Xe GPU load low. radius 5 plus brightness/contrast
+# 0.9 and saturation 1.1 (Umbriel defaults) give a deep, calm vibrancy look:
+# the blurred backdrop dims and flattens so text stays readable on top.
 passes = 2
-radius = 4
+radius = 5
 noise = 0.02
-saturation = 1.0
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1

@@ -14,9 +14,10 @@ match.is_alone = true
 default_maximize = true
 
 # Minimal look: unfocused windows are dimmed; the live blur behind shows through.
+# 0.90 lets a bit more of the blur through than Niri's 0.93.
 [[window_rule]]
 match.is_focused = false
-opacity = 0.93
+opacity = 0.90
 
 # Blur all application windows using live content rather than the cached wallpaper.
 # Niri rule: background-effect { blur true; xray false; }.
@@ -24,16 +25,13 @@ opacity = 0.93
 blur = true
 blur_optimized = false
 
-# Noctalia shell surfaces: blur them live without xray.
-# The bar sits over the wallpaper, so it can keep optimized blur for lower GPU cost.
+# Noctalia shell surfaces: blur them live, including the bar. The bar overlaps
+# maximized windows, so the cached wallpaper blur would look stale behind it.
 [[layer_rule]]
 match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$'
 blur = true
 blur_ignore_alpha = 0.4
 blur_popups = true
-
-[[layer_rule]]
-match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
 # Niri place-within-backdrop for the wallpaper layer has no Umbriel equivalent.
