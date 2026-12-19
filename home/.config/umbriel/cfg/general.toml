@@ -1,0 +1,20 @@
+# Startup, environment, and session behavior.
+
+[general]
+autostart = [
+  "noctalia",
+  "easyeffects --gapplication-service",
+  "~/.config/umbriel/scripts/auto-tab.py",
+  "~/.config/umbriel/scripts/emulator-toolbar.py",
+]
+# Niri had hotkey-overlay skip-at-startup.
+show_cheatsheet = false
+# Honor activation requests from Noctalia without a trusted token
+# (Niri debug.honor-xdg-activation-with-invalid-serial).
+focus_on_activate = true
+xwayland = true
+
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+QT_QPA_PLATFORMTHEME = "gtk3"

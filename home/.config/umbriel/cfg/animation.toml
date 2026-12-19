@@ -1,0 +1,26 @@
+# Animations mapped from Niri animation.kdl.
+# Spring format: spring:<damping>,<stiffness>.
+# Niri's horizontal-view-movement, config-notification-open-close, and
+# screenshot-ui-open do not have exact dedicated Umbriel event keys.
+
+[animation.workspaces]
+curve = "spring:1,1000"
+
+[animation.windows_in]
+duration_ms = 200
+# ease-out-quad cubic-bezier approximation.
+curve = "0.25,0.46,0.45,0.94"
+
+[animation.windows_out]
+duration_ms = 200
+# ease-out-cubic cubic-bezier approximation.
+curve = "0.215,0.61,0.355,1"
+
+[animation.windows_move]
+curve = "spring:1,800"
+
+[animation.windows_resize]
+curve = "spring:1,1000"
+
+[animation.overview]
+curve = "spring:1,900"

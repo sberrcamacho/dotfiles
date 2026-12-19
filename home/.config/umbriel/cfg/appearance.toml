@@ -1,0 +1,30 @@
+# Visual appearance migrated from Niri layout, misc, and rules.
+
+[appearance]
+prefer_no_csd = true
+border_width = 0
+outer_border_width = 0
+corner_radius = 12
+
+[colors]
+# Niri shadow color #0007 (black at ~47% alpha).
+shadow = "#00000077"
+
+[appearance.shadow]
+enabled = true
+softness = 30
+# Niri spread 5 is not supported by Umbriel.
+offset_x = 0
+offset_y = 5
+
+[appearance.blur]
+enabled = true
+client_requests = true
+# Niri blur: passes 2, offset 3.5, noise 0.02, saturation 1.0.
+# Umbriel radius is an integer; 4 is the nearest value to Niri's 3.5 offset.
+# Keep optimized enabled globally; window and layer rules below request live blur.
+optimized = true
+passes = 2
+radius = 4
+noise = 0.02
+saturation = 1.0

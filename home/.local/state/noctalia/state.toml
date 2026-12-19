@@ -1,0 +1,12 @@
+[calendar_discovery]
+personal_google_calendars = ""
+
+[security_migrations]
+calendar_credentials_v1 = true
+
+[theme_templates]
+applied_builtin_ids = "btop gtk3 gtk4 kitty umbriel"
+applied_community_ids = "claude-code opencode papirus-icons spicetify yazi zen-browser"
+
+[wallpaper_panel]
+flatten = false

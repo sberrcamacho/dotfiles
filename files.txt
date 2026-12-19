@@ -1,0 +1,37 @@
+# Paths relative to $HOME that are versioned (used by sync.sh and install.sh).
+# Selected groups: Desktop and shell, Development and terminal, Noctalia state.
+
+# --- Desktop and shell ---
+.zshrc
+.zprofile
+.p10k.zsh
+.bashrc
+.gitconfig
+.ideavimrc
+.gtkrc-2.0
+.face
+.config/git/ignore
+.config/umbriel
+.config/noctalia
+.config/gtk-3.0
+.config/gtk-4.0
+.config/nwg-look
+.config/xsettingsd
+.config/fontconfig
+.config/environment.d
+.config/mimeapps.list
+.config/user-dirs.conf
+.config/user-dirs.dirs
+.config/user-dirs.locale
+
+# --- Development and terminal ---
+.config/nvim
+.config/kitty
+.config/yazi
+.config/btop
+.config/micro
+.config/opencode
+
+# --- Noctalia state ---
+.local/state/noctalia/settings.toml
+.local/state/noctalia/state.toml

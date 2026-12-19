@@ -1,0 +1,225 @@
+# Full list of options: `noctalia config export full`
+# Changes made in the Settings UI are stored in ~/.local/state/noctalia/settings.toml (overrides this file).
+
+[shell]
+polkit_agent      = true            # replaces polkit-gnome (removed from compositor autostart)
+font_family       = "Lilex Nerd Font Medium"
+time_format       = "{:%H:%M}"
+telemetry_enabled = false
+avatar_path       = "~/.face"
+card_borders      = false
+
+# Login (Noctalia Greeter): sync wallpaper, colors, and font on change
+[shell.greeter_sync]
+auto_sync = true
+
+# Screenshots (Noctalia's screenshot stack replaces Niri's screenshot action)
+[shell.screenshot]
+directory          = "~/Pictures/Screenshots"
+filename_pattern   = "Screenshot from %Y-%m-%d %H-%M-%S"
+append_mode_suffix = false
+
+# ─── Panels ───
+[shell.panel]
+transparency_mode               = "soft"
+borders                         = false
+control_center_placement        = "attached"
+open_near_click_control_center  = true
+launcher_placement              = "floating"
+launcher_position               = "center"
+open_near_click_launcher        = false
+wallpaper_placement             = "attached"
+session_placement               = "floating"
+session_position                = "center"
+list_item_background            = true        # each result on its own card (v4 style)
+
+# v4-style launcher: vertical, search at top, list with cards
+[shell.launcher]
+layout          = "simple"      # 560x500, search at top
+app_grid        = false         # list
+categories      = false         # no category row
+compact         = false
+show_icons      = true
+sort_by_usage   = true
+
+# Overview without blurred background
+[backdrop]
+enabled        = false
+blur_intensity = 0.4
+tint_intensity = 0.6
+
+[wallpaper]
+enabled             = true
+fill_mode           = "crop"
+transition_duration = 1500
+directory           = "~/Pictures/Wallpapers"
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 300
+order            = "random"
+
+[theme]
+mode             = "dark"
+source           = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+# Lockscreen: blurred desktop behind the login box
+[lockscreen]
+blurred_desktop = true
+
+[location]
+auto_locate = true
+address     = "Medellín, Colombia"
+
+[weather]
+enabled = true
+unit    = "celsius"
+effects = true
+
+# ─── Bar ───
+# Compact island anchored at the top (rounded bottom corners), no capsules.
+#   start  = visualizer (only when music is playing)
+#   center = clock only (date in the tooltip)
+#   end    = [privacy, recording, caps lock, updates: only when relevant], pomodoro, tray, network, battery, notifications
+# Outside the bar: control center = right-click empty area / Mod+A; volume = wheel over the bar
+[bar.main]
+position             = "top"
+thickness            = 34
+background_opacity   = 0.75
+shadow               = true
+contact_shadow       = false
+border_width         = 0.0
+radius               = 12
+concave_edge_corners = true         # blends into the top edge
+margin_edge          = 0            # anchored at the top
+margin_ends          = 560          # ~625 px island
+padding              = 12
+widget_spacing       = 8
+hover_highlight      = true
+capsule              = false
+
+start  = ["visualizer"]
+center = ["clock"]
+end    = ["privacy", "recording", "lock_keys", "updates", "pomodoro", "tray", "network", "battery", "notifications"]
+
+[bar.main.dead_zone.actions]
+left        = "panel-toggle launcher"
+right       = "panel-toggle control-center"
+scroll_up   = "volume-up"
+scroll_down = "volume-down"
+
+[widget.visualizer]
+type           = "audio_visualizer"
+width          = 72
+bands          = 20
+mirrored       = true
+centered       = true
+show_when_idle = false               # only appears while something is playing
+color_1        = "primary"
+color_2        = "tertiary"
+
+[widget.clock]
+type           = "clock"
+format         = "{:%I:%M %p}"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.privacy]
+type          = "privacy"
+hide_inactive = true
+
+[widget.tray]
+type                   = "tray"
+drawer                 = true
+drawer_columns         = 3
+hide_passive           = true
+match_adjacent_spacing = true
+
+[widget.network]
+type       = "network"
+show_label = false
+vpn_status = "replace"
+
+[widget.battery]
+type       = "battery"
+show_label = false
+
+[widget.notifications]
+type = "notifications"
+
+# ─── Contextual widgets: only appear when there is something to show ───
+[widget.lock_keys]
+type           = "lock_keys"
+hide_when_off  = true      # only visible when Caps Lock is active
+show_num_lock  = false     # numlock is always on
+display        = "short"
+
+[widget.recording]
+type = "alexander/screen-toolkit:widget"   # red dot only while recording
+
+[widget.updates]
+type          = "yuuto/arch-updater:widget"
+hide_on_empty = true
+
+[widget.pomodoro]
+type = "thepunkoff/pomodoro:widget"
+
+# ─── Control Center ───
+[control_center]
+sidebar              = "compact"
+show_shortcut_labels = true
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "audio"
+
+[[control_center.shortcuts]]
+type = "mic_mute"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "clipboard"
+
+# ─── Notifications / OSD: same look as the bar (75%, no border) ───
+[notification]
+position           = "top_right"    # always top-right, outside the island
+background_opacity = 0.75
+border             = false
+offset_x           = 8              # same margin as the compositor gaps
+offset_y           = 8
+
+[osd]
+position           = "bottom_center"
+offset_y           = 50             # slightly above the bottom edge
+background_opacity = 0.85
+border             = true
+border_color       = "primary"      # contrast against whatever is behind it
+border_width       = 1.5
+
+# Color templates for apps (same set as the UI)
+[theme.templates]
+builtin_ids   = ["btop", "gtk3", "gtk4", "kitty", "umbriel"]
+community_ids = ["claude-code", "opencode", "spicetify", "zen-browser", "obsidian", "papirus-icons", "yazi"]
+
+# ─── Plugins: no widgets in the bar; used via shortcut (umbriel) or launcher ───
+[plugin_settings."yuuto/arch-updater"]
+auto_check_hours  = 6       # checks automatically and notifies
+notify_on_updates = true
+
+[plugin_settings."aristides/udiskie"]
+enable_notifications = true # notification when USB is connected/ejected
+
+[plugin_settings."alexander/screen-toolkit"]
+hide-when-unused  = true      # bar widget only while recording
+selected-ocr-lang = "spa+eng"   # OCR in Spanish and English
+video-path        = "~/Videos"
+
+[plugin_settings."prponkshe/umbriel-displays"]
+outputs_path = "~/.config/umbriel/outputs.toml"

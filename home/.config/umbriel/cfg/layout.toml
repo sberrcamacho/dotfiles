@@ -1,0 +1,12 @@
+# Scrolling layout, equivalent to Niri's root layout config.
+# Niri background-color "transparent" has no direct Umbriel option.
+
+[layout]
+mode = "scrolling"
+gap = 8
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+center_focused = "never"
+default_extent_fraction = 0.5
+center_underfull_strip = true

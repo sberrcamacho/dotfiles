@@ -1,0 +1,25 @@
+# Keyboard, pointer, touchpad, and cursor settings migrated from Niri input/misc.
+
+[input.keyboard]
+layout = "us,latam"
+options = "caps:escape_shifted_capslock,altwin:swap_lalt_lwin"
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+disable_while_typing = true
+scroll_method = "two_finger"
+
+[input.mouse]
+accel_profile = "flat"
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+# Niri warp-mouse-to-focus approximation. There is no exact warp-to-focus action.
+follows_focus = true
+warp_on_open = true
+
+[workspaces]
+back_and_forth = true
