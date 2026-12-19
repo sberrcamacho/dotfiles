@@ -1,18 +1,19 @@
-# Animations mapped from Niri animation.kdl.
+# Animations mapped from Niri animation.kdl, tuned for a calm, floating feel.
 # Spring format: spring:<damping>,<stiffness>.
 # Niri's horizontal-view-movement, config-notification-open-close, and
 # screenshot-ui-open do not have exact dedicated Umbriel event keys.
 
 [animation.workspaces]
-curve = "spring:1,1000"
+# Softer than Niri's spring:1,1000: more glide, less snap.
+curve = "spring:1,700"
 
 [animation.windows_in]
-duration_ms = 200
-# ease-out-quad cubic-bezier approximation.
-curve = "0.25,0.46,0.45,0.94"
+duration_ms = 250
+# ease-out-cubic cubic-bezier approximation.
+curve = "0.215,0.61,0.355,1"
 
 [animation.windows_out]
-duration_ms = 200
+duration_ms = 250
 # ease-out-cubic cubic-bezier approximation.
 curve = "0.215,0.61,0.355,1"
 
@@ -23,4 +24,5 @@ curve = "spring:1,800"
 curve = "spring:1,1000"
 
 [animation.overview]
-curve = "spring:1,900"
+# The Mission Control analog: a smooth, floating zoom.
+curve = "spring:1,700"

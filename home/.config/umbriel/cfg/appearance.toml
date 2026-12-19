@@ -7,12 +7,13 @@ outer_border_width = 0
 corner_radius = 12
 
 [colors]
-# Niri shadow color #0007 (black at ~47% alpha).
-shadow = "#00000077"
+# Black at ~35% alpha: softer, more diffuse macOS-style shadows.
+shadow = "#00000059"
 
 [appearance.shadow]
 enabled = true
-softness = 30
+# Large and diffuse rather than tight, like macOS window shadows.
+softness = 50
 # Niri spread 5 is not supported by Umbriel.
 offset_x = 0
 offset_y = 5
@@ -23,11 +24,11 @@ client_requests = true
 # Optimized blur samples the cached wallpaper; the window and layer rules in
 # cfg/rules.toml request live blur where content shows through.
 optimized = true
-# passes 2 keeps the Iris Xe GPU load low. radius 5 plus brightness/contrast
-# 0.9 and saturation 1.1 (Umbriel defaults) give a deep, calm vibrancy look:
-# the blurred backdrop dims and flattens so text stays readable on top.
+# passes 2 keeps the Iris Xe GPU load low. radius 7 plus brightness/contrast
+# 0.9 and saturation 1.1 give a deep, calm vibrancy look: the blurred
+# backdrop dims and flattens so text stays readable on top.
 passes = 2
-radius = 5
+radius = 7
 noise = 0.02
 brightness = 0.9
 contrast = 0.9
