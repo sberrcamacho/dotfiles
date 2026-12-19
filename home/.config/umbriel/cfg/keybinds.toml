@@ -1,6 +1,7 @@
 # Keybindings migrated from Niri keybinds.kdl.
 # Defining [keybinds] replaces Umbriel's built-in set, so every retained bind is listed.
-# Pruned intentionally: duplicated wheel binds, Mod+Slash, and Mod+Ctrl+C.
+# Pruned intentionally: duplicated wheel binds, Mod+Slash, Mod+Ctrl+C, and all
+# vertical-stacking binds (window-move-or-workspace-up/down, consume/expel).
 
 [keybinds]
 
@@ -59,16 +60,8 @@
 "Mod+L" = "window-focus-right"
 "Mod+J" = "window-focus-or-workspace-down"
 "Mod+K" = "window-focus-or-workspace-up"
-"Mod+Ctrl+J" = "window-move-or-workspace-down"
-"Mod+Ctrl+K" = "window-move-or-workspace-up"
 "Mod+Ctrl+H" = "column-move-left"
 "Mod+Ctrl+L" = "column-move-right"
-
-# Vertical stacking inside a column.
-"Mod+BracketLeft" = "window-consume-or-expel-left"
-"Mod+BracketRight" = "window-consume-or-expel-right"
-"Mod+Comma" = "window-consume-from-right"
-"Mod+Period" = "window-consume-or-expel-right"
 
 "Mod+Home" = "column-focus-first"
 "Mod+End" = "column-focus-last"

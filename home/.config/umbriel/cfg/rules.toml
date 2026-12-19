@@ -6,6 +6,13 @@ match.app_id = "firefox$"
 match.title = "^Picture-in-Picture$"
 default_floating = true
 
+# A lone window fills the workspace. Opening a second window beside it in the
+# scrolling strip shrinks the first back to its normal width, and closing back
+# down to one window maximizes the survivor again.
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
 # Minimal look: unfocused windows are dimmed; the live blur behind shows through.
 [[window_rule]]
 match.is_focused = false

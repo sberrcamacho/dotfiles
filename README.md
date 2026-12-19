@@ -42,7 +42,7 @@ cd ~/dotfiles
 
 Requires the CachyOS packages `umbriel` (includes `xdg-desktop-portal-umbriel`), `noctalia`, and the Noctalia plugins enabled in `settings.toml`. On a new machine, log into an Umbriel session, enable the plugins if needed, and pick a wallpaper from `~/Pictures/Wallpapers` so Noctalia regenerates colors and templates.
 
-`outputs.toml` uses connector names (`eDP-1`, `HDMI-A-1`, `DVI-I-1`) as a starting point. The `prponkshe/umbriel-displays` plugin validates them and may rewrite them with the monitor identity; check displays with `umbriel outputs` inside an Umbriel session.
+`outputs.toml` is owned by the `prponkshe/umbriel-displays` plugin, which rewrote it with the laptop panel's monitor identity after validating it against the live session; check displays with `umbriel outputs` inside an Umbriel session.
 
 ## Updating the repo
 
@@ -51,6 +51,10 @@ Requires the CachyOS packages `umbriel` (includes `xdg-desktop-portal-umbriel`),
 git status && git diff     # verify that no secret is included
 git commit -am "..." && git push
 ```
+
+## Window opening behavior
+
+Windows open into the scrolling strip: the first window on a workspace opens maximized (the `match.is_alone` + `default_maximize` window rule in `cfg/rules.toml`), a second window opens beside it and shrinks the first back to half width, and further windows continue the strip. Closing back down to one window maximizes the survivor again.
 
 ## Main keybindings (Umbriel)
 
@@ -73,7 +77,7 @@ git commit -am "..." && git push
 | `Ctrl+Shift+1/2/3` | Screenshot region / fullscreen / window (Noctalia stack) |
 | `Super+N`, `Super+Alt+T/O/M/U/D/P` | Notes, TODO, Pomodoro, Timer, USB, Displays, Updates |
 
-Duplicated wheel binds (`Mod+Shift+Wheel*`, `Mod+Ctrl+Shift+Wheel*`), `Mod+Ctrl+C`, and `Mod+Slash` were intentionally removed. Everything else is in `.config/umbriel/cfg/keybinds.toml`.
+Duplicated wheel binds (`Mod+Shift+Wheel*`, `Mod+Ctrl+Shift+Wheel*`), `Mod+Ctrl+C`, `Mod+Slash`, and all vertical-stacking binds were intentionally removed. Everything else is in `.config/umbriel/cfg/keybinds.toml`.
 
 ## Umbriel scripts
 
@@ -86,3 +90,5 @@ Duplicated wheel binds (`Mod+Shift+Wheel*`, `Mod+Ctrl+Shift+Wheel*`), `Mod+Ctrl+
 - `Mod+Shift+Wheel*` and `Mod+Ctrl+Shift+Wheel*` (duplicated keyboard/scroll shortcuts).
 - `Mod+Ctrl+C` (center visible columns; no direct Umbriel equivalent).
 - `Mod+Slash` (duplicate of `Mod+Shift+Escape`).
+- `Mod+BracketLeft/Right`, `Mod+Comma`, and `Mod+Period` (consume/expel: stacking a window into a neighboring column).
+- `Mod+Ctrl+J/K` (moving a window up/down its column's vertical stack).
