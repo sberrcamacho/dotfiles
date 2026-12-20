@@ -4,8 +4,6 @@
 autostart = [
   "noctalia",
   "easyeffects --gapplication-service",
-  "~/.config/umbriel/scripts/auto-tab.py",
-  "~/.config/umbriel/scripts/emulator-toolbar.py",
 ]
 # Niri had hotkey-overlay skip-at-startup.
 show_cheatsheet = false

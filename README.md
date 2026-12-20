@@ -10,7 +10,7 @@ This repository replaces the previous Niri setup. Niri and its old configuration
 home/                                  -> mirror of $HOME
   .config/umbriel/                     compositor: config.toml + cfg/{general,appearance,layout,input,animation,rules,keybinds}.toml
     outputs.toml                       displays (managed by the prponkshe/umbriel-displays plugin)
-    scripts/                           auto-tab.py, emulator-toolbar.py, screen-record.sh
+    scripts/                           screen-record.sh
   .config/noctalia/                    config.toml + colors.json
   .local/state/noctalia/               settings.toml and state.toml (Noctalia theme/plugin state)
   .config/gtk-3.0, gtk-4.0             Noctalia-generated theme + links to adw-gtk3
@@ -41,6 +41,8 @@ cd ~/dotfiles
 ```
 
 Requires the CachyOS packages `umbriel` (includes `xdg-desktop-portal-umbriel`), `noctalia`, and the Noctalia plugins enabled in `settings.toml`. On a new machine, log into an Umbriel session, enable the plugins if needed, and pick a wallpaper from `~/Pictures/Wallpapers` so Noctalia regenerates colors and templates.
+
+Portal setup: `xdg-desktop-portal` + `xdg-desktop-portal-umbriel` (screen cast, screenshot, input capture, global shortcuts) + `xdg-desktop-portal-gtk` (file chooser, notifications, settings, print). `xdg-desktop-portal-gnome` is not used (`UseIn=gnome`, never starts under Umbriel, and only drags in Nautilus) and can be removed along with Nautilus. `gnome-keyring` stays: it owns `org.freedesktop.secrets` for libsecret, Chrome, and Electron apps.
 
 `outputs.toml` is owned by the `prponkshe/umbriel-displays` plugin, which rewrote it with the laptop panel's monitor identity after validating it against the live session; check displays with `umbriel outputs` inside an Umbriel session.
 
@@ -81,9 +83,9 @@ Duplicated wheel binds (`Mod+Shift+Wheel*`, `Mod+Ctrl+Shift+Wheel*`), `Mod+Ctrl+
 
 ## Umbriel scripts
 
-- `auto-tab.py`: when a column stacks 3 or more windows, it switches that column to tabs; when it drops back to 2 and has focus, it returns to `normal`. Floating windows are ignored.
-- `emulator-toolbar.py`: keeps the Android Emulator toolbar attached to the right of the main emulator window in the same column/workspace, and expels it if it shares a column.
 - `screen-record.sh`: uses Noctalia's `alexander/screen-toolkit:service` service (region / fullscreen / stop).
+
+The former `auto-tab.py` (switched columns of 3+ stacked windows to tabs) and `emulator-toolbar.py` (docked the Android Emulator toolbar) were removed: vertical stacking is no longer used and Android Studio is not installed.
 
 ## Removed shortcuts
 
