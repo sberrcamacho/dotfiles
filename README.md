@@ -42,7 +42,7 @@ cd ~/dotfiles
 
 Requires the CachyOS packages `umbriel` (includes `xdg-desktop-portal-umbriel`), `noctalia`, and the Noctalia plugins enabled in `settings.toml`. On a new machine, log into an Umbriel session, enable the plugins if needed, and pick a wallpaper from `~/Pictures/Wallpapers` so Noctalia regenerates colors and templates.
 
-Portal setup: `xdg-desktop-portal` + `xdg-desktop-portal-umbriel` (screen cast, screenshot, input capture, global shortcuts) + `xdg-desktop-portal-gtk` (file chooser, notifications, settings, print). `xdg-desktop-portal-gnome` is not used (`UseIn=gnome`, never starts under Umbriel, and only drags in Nautilus) and can be removed along with Nautilus. `gnome-keyring` stays: it owns `org.freedesktop.secrets` for libsecret, Chrome, and Electron apps.
+Portal setup: `xdg-desktop-portal` + `xdg-desktop-portal-umbriel` (screen cast, screenshot, input capture, global shortcuts) + `xdg-desktop-portal-gtk` (notifications, settings, print, file chooser fallback). File dialogs use [Luciole](https://noctalia.dev/luciole) (`luciole.portal`), Noctalia's native Wayland file manager, which is also the default for `inode/directory` (`dev.noctalia.luciole.desktop`) and provides `org.freedesktop.FileManager1`. `xdg-desktop-portal-gnome` and Nautilus are not needed under Umbriel and are not installed. `gnome-keyring` stays: it owns `org.freedesktop.secrets` for libsecret, Chrome, and Electron apps.
 
 `outputs.toml` is owned by the `prponkshe/umbriel-displays` plugin, which rewrote it with the laptop panel's monitor identity after validating it against the live session; check displays with `umbriel outputs` inside an Umbriel session.
 
@@ -65,7 +65,7 @@ Windows open into the scrolling strip: the first window on a workspace opens max
 | `Super+Enter` | Kitty |
 | `Super+Space` | Noctalia launcher |
 | `Super+A` / `Super+I` | Control center / Noctalia settings |
-| `Super+B` / `Super+E` | Zen Browser / Nautilus |
+| `Super+B` / `Super+E` | Zen Browser / Luciole (file manager) |
 | `Super+Alt+L` | Lock session |
 | `Alt+Space` | Switch keyboard layout (`us` <-> `latam`) |
 | `Super+H/J/K/L` | Move focus between windows/workspaces |

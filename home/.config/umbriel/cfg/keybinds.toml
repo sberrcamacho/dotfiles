@@ -13,7 +13,7 @@
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+I" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Mod+E" = { action = "spawn nautilus", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 
 # Noctalia plugins without bar widgets, used via shortcuts or launcher.
 "Mod+N" = { action = "spawn noctalia msg panel-toggle noctalia/notes:panel", repeat = false }
