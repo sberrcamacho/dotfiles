@@ -1,28 +1,62 @@
-# Animations mapped from Niri animation.kdl, tuned for a calm, floating feel.
-# Spring format: spring:<damping>,<stiffness>.
+# Animations tuned for a calm, macOS-like feel.
+# Spring format: spring:<damping>,<stiffness>. Damping 1 settles without
+# overshoot; higher stiffness settles faster.
+#
 # Niri's horizontal-view-movement, config-notification-open-close, and
-# screenshot-ui-open do not have exact dedicated Umbriel event keys.
+# screenshot-ui-open have no exact dedicated Umbriel event keys.
 
-[animation.workspaces]
-# Softer than Niri's spring:1,1000: more glide, less snap.
-curve = "spring:1,700"
+[animation]
+# Fallback length for events that use a duration-based curve.
+duration_ms = 220
 
 [animation.windows_in]
-duration_ms = 250
-# ease-out-cubic cubic-bezier approximation.
-curve = "0.215,0.61,0.355,1"
+# Subtle grow-and-fade from 94% instead of the default 50% pop.
+# spring:1,500 settles in roughly 180 ms with no bounce.
+style = "popin"
+scale = 0.94
+curve = "spring:1,500"
 
 [animation.windows_out]
-duration_ms = 250
-# ease-out-cubic cubic-bezier approximation.
-curve = "0.215,0.61,0.355,1"
+# Closing is faster than opening and only shrinks 3%.
+style = "popin"
+scale = 0.97
+curve = "spring:1,750"
 
 [animation.windows_move]
-curve = "spring:1,800"
+# Smooth reflow when the scrolling strip rearranges.
+curve = "spring:1,600"
 
 [animation.windows_resize]
-curve = "spring:1,1000"
+curve = "spring:1,700"
+
+[animation.windows_opacity]
+# Crossfade for the focused/unfocused opacity and blur rules.
+curve = "spring:1,900"
+
+[animation.windows_minimize]
+# Shrink toward the bottom center of the output.
+scale = 0.4
+curve = "spring:1,550"
+
+[animation.workspaces]
+# Spaces-like slide: about 280 ms, fluid without feeling slow.
+curve = "spring:1,200"
 
 [animation.overview]
-# The Mission Control analog: a smooth, floating zoom.
-curve = "spring:1,700"
+# Mission Control-style zoom, with a slightly snappier filmstrip.
+curve = "spring:1,200"
+workspace_curve = "spring:1,300"
+
+[animation.dialogs]
+# Softer shade behind modal dialogs than the 0.3 default.
+dim = 0.25
+
+[animation.scratchpad]
+# Blur the desktop behind a visible scratchpad.
+dim = 0.75
+blur = true
+
+[animation.layers]
+# Noctalia animates its own panels; compositor layer animation would
+# double up on top of them.
+enabled = false

@@ -78,10 +78,10 @@ widget_order = [ "lockscreen-login-box@DVI-I-1", "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 872.9999389648438
-    cy = 800.0000610351562
+    cx = 873.0
+    cy = 799.1853637695312
     output = "eDP-1"
-    placement_height = 982.0
+    placement_height = 981.0
     placement_width = 1745.0
     rotation = 0.0
     type = "login_box"
@@ -124,9 +124,11 @@ enabled = [
 [shell]
 screen_time_enabled = true
 
+    [shell.animation]
+    speed = 1.1
+
     [shell.launcher]
-    category_icons_only = true
-    layout = "full"
+    compact = true
     width = 560
 
     [shell.panel]
@@ -146,13 +148,13 @@ wallpaper_scheme = "m3-tonal-spot"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/sbcamacho/Pictures/Wallpapers/abstract.jpg"
+    path = "/home/sbcamacho/Pictures/Wallpapers/field.jpeg"
 
     [wallpaper.last]
-    path = "/home/sbcamacho/Pictures/Wallpapers/abstract.jpg"
+    path = "/home/sbcamacho/Pictures/Wallpapers/field.jpeg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/sbcamacho/Pictures/Wallpapers/abstract.jpg"
+    path = "/home/sbcamacho/Pictures/Wallpapers/field.jpeg"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -178,6 +180,12 @@ transition_on_startup = true
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
     path = "/home/sbcamacho/Pictures/Wallpapers/abstract.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-tonal-spot"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/sbcamacho/Pictures/Wallpapers/field.jpeg"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
 
