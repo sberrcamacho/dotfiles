@@ -7,45 +7,45 @@
 
 [animation]
 # Fallback length for events that use a duration-based curve.
-duration_ms = 220
+duration_ms = 160
 
 [animation.windows_in]
-# Subtle grow-and-fade from 94% instead of the default 50% pop.
-# spring:1,500 settles in roughly 180 ms with no bounce.
+# Subtle grow-and-fade from 95% instead of the default 50% pop.
+# spring:1,1000 settles in roughly 130 ms with no bounce.
 style = "popin"
-scale = 0.94
-curve = "spring:1,500"
+scale = 0.95
+curve = "spring:1,1000"
 
 [animation.windows_out]
 # Closing is faster than opening and only shrinks 3%.
 style = "popin"
 scale = 0.97
-curve = "spring:1,750"
+curve = "spring:1,1400"
 
 [animation.windows_move]
 # Smooth reflow when the scrolling strip rearranges.
-curve = "spring:1,600"
+curve = "spring:1,1000"
 
 [animation.windows_resize]
-curve = "spring:1,700"
+curve = "spring:1,1200"
 
 [animation.windows_opacity]
 # Crossfade for the focused/unfocused opacity and blur rules.
-curve = "spring:1,900"
+curve = "spring:1,1200"
 
 [animation.windows_minimize]
 # Shrink toward the bottom center of the output.
 scale = 0.4
-curve = "spring:1,550"
+curve = "spring:1,900"
 
 [animation.workspaces]
-# Spaces-like slide: about 280 ms, fluid without feeling slow.
-curve = "spring:1,200"
+# Spaces-like slide: about 200 ms, fluid without feeling slow.
+curve = "spring:1,400"
 
 [animation.overview]
 # Mission Control-style zoom, with a slightly snappier filmstrip.
-curve = "spring:1,200"
-workspace_curve = "spring:1,300"
+curve = "spring:1,450"
+workspace_curve = "spring:1,550"
 
 [animation.dialogs]
 # Softer shade behind modal dialogs than the 0.3 default.

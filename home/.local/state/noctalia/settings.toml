@@ -125,7 +125,7 @@ enabled = [
 screen_time_enabled = true
 
     [shell.animation]
-    speed = 1.1
+    speed = 1.25
 
     [shell.launcher]
     compact = true
